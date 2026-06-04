@@ -1,0 +1,13 @@
+{
+  "itemGroup.neonsstuff": "Example Mod Tab",
+  "block.neonsstuff.example_block": "Example Block",
+  "item.neonsstuff.example_item": "Example Item",
+
+  "neonsstuff.configuration.title": "Neons Stuff Configs",
+  "neonsstuff.configuration.section.neonsstuff.common.toml": "Neons Stuff Configs",
+  "neonsstuff.configuration.section.neonsstuff.common.toml.title": "Neons Stuff Configs",
+  "neonsstuff.configuration.items": "Item List",
+  "neonsstuff.configuration.logDirtBlock": "Log Dirt Block",
+  "neonsstuff.configuration.magicNumberIntroduction": "Magic Number Text",
+  "neonsstuff.configuration.magicNumber": "Magic Number"
+}
