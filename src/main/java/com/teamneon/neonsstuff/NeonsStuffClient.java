@@ -1,31 +1,34 @@
 package com.teamneon.neonsstuff;
 
-import net.minecraft.client.Minecraft;
+import com.teamneon.neonsstuff.particles.HolyParticle;
+import com.teamneon.neonsstuff.particles.NeonParticle;
+import com.teamneon.neonsstuff.registry.ModBlockEntities;
+import com.teamneon.neonsstuff.registry.ModParticles;
+import com.teamneon.neonsstuff.client.*;
 import net.neoforged.api.distmarker.Dist;
 import net.neoforged.bus.api.SubscribeEvent;
-import net.neoforged.fml.ModContainer;
 import net.neoforged.fml.common.EventBusSubscriber;
 import net.neoforged.fml.common.Mod;
-import net.neoforged.fml.event.lifecycle.FMLClientSetupEvent;
-import net.neoforged.neoforge.client.gui.ConfigurationScreen;
-import net.neoforged.neoforge.client.gui.IConfigScreenFactory;
+import net.neoforged.neoforge.client.event.EntityRenderersEvent;
+import net.neoforged.neoforge.client.event.RegisterParticleProvidersEvent;
 
-// This class will not load on dedicated servers. Accessing client side code from here is safe.
 @Mod(value = NeonsStuff.MODID, dist = Dist.CLIENT)
-// You can use EventBusSubscriber to automatically register all static methods in the class annotated with @SubscribeEvent
 @EventBusSubscriber(modid = NeonsStuff.MODID, value = Dist.CLIENT)
 public class NeonsStuffClient {
-    public NeonsStuffClient(ModContainer container) {
-        // Allows NeoForge to create a config screen for this mod's configs.
-        // The config screen is accessed by going to the Mods screen > clicking on your mod > clicking on config.
-        // Do not forget to add translations for your config options to the en_us.json file.
-        container.registerExtensionPoint(IConfigScreenFactory.class, ConfigurationScreen::new);
-    }
 
     @SubscribeEvent
-    static void onClientSetup(FMLClientSetupEvent event) {
-        // Some client setup code
-        NeonsStuff.LOGGER.info("HELLO FROM CLIENT SETUP");
-        NeonsStuff.LOGGER.info("MINECRAFT NAME >> {}", Minecraft.getInstance().getUser().getName());
+    public static void registerBER(EntityRenderersEvent.RegisterRenderers event) {
+        // Register your existing conveyor
+        event.registerBlockEntityRenderer(ModBlockEntities.NEON_CONVEYER.get(), NeonConveyerRenderer::new);
+
+        // Register your new hologram block entity
+        event.registerBlockEntityRenderer(ModBlockEntities.INTERACTIVE_HOLOGRAM.get(), InteractiveHologramRenderer::new);
+    }
+
+    //Tell Client Custom Particle Render
+    @SubscribeEvent
+    public static void registerParticleProviders(RegisterParticleProvidersEvent event) {
+        event.registerSpecial(ModParticles.NEON_PARTICLE.get(), new NeonParticle.Provider());
+        event.registerSpecial(ModParticles.HOLY_PARTICLE.get(), new HolyParticle.Provider()); // Add this
     }
 }

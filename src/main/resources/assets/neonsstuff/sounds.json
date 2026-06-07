@@ -1,0 +1,8 @@
+{
+  "blaster_shoot": {
+    "sounds": [ { "name": "neonsstuff:blaster_shoot", "volume": 0.5 } ]
+  },
+  "blaster_hit": {
+    "sounds": [ { "name": "neonsstuff:blaster_hit", "volume": 0.5 } ]
+  }
+}
